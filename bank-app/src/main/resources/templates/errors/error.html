@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title th:text="${title} + ' | Error'">Error | Sistema</title>
+    <!-- Preconnect to Google Fonts for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts: Inter for clean modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) for subtle iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- External CSS (separate file recommended) -->
+    <link rel="stylesheet" th:href="@{/css/errorStyle.css}">
+
+</head>
+<body>
+
+<div class="error-container">
+    <!-- Decorative abstract shape (modern accent) -->
+    <div class="error-glow"></div>
+
+    <div class="error-card">
+        <!-- Icon based on error severity or dynamic (optional, but elegant fallback) -->
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+        <!-- Dynamic title and message from Thymeleaf -->
+        <h1 class="error-title" th:text="${title}">Error inesperado</h1>
+
+        <div class="error-message-wrapper">
+            <p class="error-message" th:text="${message}">Ha ocurrido un problema al procesar tu solicitud. Por favor, intenta nuevamente más tarde.</p>
+        </div>
+
+        <!-- Optional: additional technical details (only visible if needed) -->
+        <div th:if="${timestamp}" class="error-timestamp">
+            <i class="far fa-clock"></i>
+            <span th:text="${#dates.format(timestamp, 'dd/MM/yyyy HH:mm:ss')}">01/01/2025 12:00:00</span>
+        </div>
+
+        <!-- Action buttons: primary and secondary -->
+        <div class="error-actions">
+            <a th:href="@{/dashboard}" href="/dashboard" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i>
+                <span>Volver al panel</span>
+            </a>
+            <button onclick="window.location.reload();" class="btn btn-secondary">
+                <i class="fas fa-sync-alt"></i>
+                <span>Reintentar</span>
+            </button>
+        </div>
+
+        <!-- Support link / contact (optional, adds trust) -->
+        <div class="error-footer">
+            <p>¿Necesitas ayuda? <a th:href="@{/support}" href="/support">Contacta con soporte</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- Simple script to add dynamic visual feedback or optional logging (minimal) -->
+<script>
+    // Optional: add a small console log for debugging in dev environment (invisible to users)
+    (function() {
+        const titleElem = document.querySelector('.error-title');
+        const msgElem = document.querySelector('.error-message');
+        if(titleElem && titleElem.innerText === 'Error') {
+            // Just a subtle fallback hint, no intrusive behavior
+            console.info('Página de error cargada correctamente');
+        }
+    })();
+</script>
+</body>
+</html>

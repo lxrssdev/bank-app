@@ -1,0 +1,669 @@
+/* Reset y variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-color: #34495e;
+    --light-color: #ecf0f1;
+    --text-color: #2c3e50;
+    --border-radius: 10px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: #f5f6fa;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-brand i {
+    color: var(--secondary-color);
+    font-size: 1.8rem;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.user-role {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.btn-logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    background: var(--danger-color);
+    color: white;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-logout:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Global Actions */
+.global-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    animation: fadeIn 0.5s ease 0.2s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-primary, .btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary-color);
+    border: 1px solid var(--light-color);
+}
+
+.btn-secondary:hover {
+    background: var(--light-color);
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow);
+}
+
+/* Accounts Section */
+.accounts-section {
+    animation: fadeIn 0.5s ease 0.4s both;
+}
+
+.accounts-section h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Account Card */
+.account-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    animation: cardAppear 0.5s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.account-card.inactive {
+    opacity: 0.7;
+    background: #f8f9fa;
+}
+
+.account-card.inactive::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--danger-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.account-type {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    background: rgba(52, 152, 219, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+}
+
+.account-status {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.status-active {
+    background: rgba(39, 174, 96, 0.1);
+    color: var(--success-color);
+}
+
+.status-inactive {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--danger-color);
+}
+
+.account-number {
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* Balance Section */
+.balance-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+    color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+    transition: var(--transition);
+}
+
+.account-card:hover .balance-section {
+    transform: scale(1.02);
+}
+
+.balance-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    display: block;
+}
+
+.balance-amount {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    line-height: 1.2;
+}
+
+.balance-amount.positive {
+    color: var(--success-color);
+    text-shadow: 0 0 10px rgba(39, 174, 96, 0.3);
+}
+
+.balance-amount.zero {
+    color: var(--warning-color);
+}
+
+/* Account Details */
+.account-details {
+    margin: 1rem 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--light-color);
+    border-bottom: 1px solid var(--light-color);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+}
+
+.detail-item i {
+    color: var(--secondary-color);
+    width: 16px;
+}
+
+/* Account Actions */
+.account-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 1rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: none;
+    background: var(--light-color);
+    color: var(--dark-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.action-btn i {
+    font-size: 1.1rem;
+}
+
+.action-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--secondary-color);
+    color: white;
+}
+
+.action-btn.deposit:hover:not(:disabled) {
+    background: var(--success-color);
+}
+
+.action-btn.withdraw:hover:not(:disabled) {
+    background: var(--warning-color);
+}
+
+.action-btn.transfer:hover:not(:disabled) {
+    background: var(--primary-color);
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Estilos para la tabla */
+.accounts-table-container {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    margin-top: 2rem;
+    overflow-x: auto;
+    animation: fadeIn 0.5s ease 0.6s both;
+}
+
+.accounts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.accounts-table thead tr {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+    color: white;
+}
+
+.accounts-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.accounts-table th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.accounts-table th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.accounts-table tbody tr {
+    border-bottom: 1px solid var(--light-color);
+    transition: var(--transition);
+}
+
+.accounts-table tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.accounts-table td {
+    padding: 1rem;
+    color: var(--text-color);
+}
+
+.accounts-table td:first-child {
+    font-family: monospace;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+/* Estilos específicos para las celdas de la tabla */
+.accounts-table td:nth-child(2) {
+    font-weight: 500;
+}
+
+.accounts-table td:nth-child(3) {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Colores para los saldos en la tabla */
+.accounts-table td:nth-child(3)[th\\:text*="balance"] {
+/* Este estilo se aplicará mediante JavaScript o directamente en el HTML */
+}
+
+/* Estilos para los tipos de cuenta en tabla */
+.account-type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.account-type-badge.checking {
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--secondary-color);
+}
+
+.account-type-badge.savings {
+    background: rgba(39, 174, 96, 0.1);
+    color: var(--success-color);
+}
+
+/* Estilos para los estados en tabla */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-badge.active {
+    background: rgba(39, 174, 96, 0.1);
+    color: var(--success-color);
+}
+
+.status-badge.inactive {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--danger-color);
+}
+
+/* Mensaje cuando no hay cuentas */
+.empty-table-message {
+    text-align: center;
+    padding: 3rem !important;
+    color: var(--dark-color);
+    font-style: italic;
+    background: #f8f9fa;
+}
+
+.empty-table-message td {
+    font-size: 1.1rem;
+}
+
+/* Animación para las filas de la tabla */
+@keyframes rowAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.accounts-table tbody tr {
+    animation: rowAppear 0.5s ease;
+    animation-fill-mode: both;
+}
+
+.accounts-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.accounts-table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+.accounts-table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+.accounts-table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+.accounts-table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+/* Tooltip para información adicional */
+.accounts-table td {
+    position: relative;
+}
+
+.accounts-table td:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Responsive para la tabla */
+@media (max-width: 768px) {
+    .accounts-table-container {
+        padding: 1rem;
+    }
+
+    .accounts-table {
+        font-size: 0.85rem;
+    }
+
+    .accounts-table th,
+    .accounts-table td {
+        padding: 0.75rem;
+    }
+
+    .accounts-table td:nth-child(3) {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .accounts-table {
+        min-width: 500px;
+    }
+
+    .accounts-table-container {
+        overflow-x: auto;
+    }
+}
+
+/* Responsive Design (manteniendo lo existente) */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .navbar {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-user {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .user-info {
+        align-items: flex-start;
+    }
+
+    .global-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .accounts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .balance-amount {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .account-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.balance-amount.positive {
+    animation: pulse 2s infinite;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}

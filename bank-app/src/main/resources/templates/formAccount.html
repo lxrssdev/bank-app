@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">BankApp | Abrir una cuenta nueva</title>
+    <link rel="stylesheet" th:href="@{/css/styleFormAccount.css}">
+</head>
+<body>
+<div class="container">
+    <div class="form-wrapper">
+        <h1 th:text="${title}">Abrir Nueva Cuenta Bancaria</h1>
+
+        <form th:action="@{/create-account}" th:object="${accountForm}" method="post" class="bank-form">
+
+            <!-- Tipo de Cuenta (Select desplegable) -->
+            <fieldset>
+                <legend>Tipo de Cuenta Bancaria</legend>
+
+                <div class="form-group">
+                    <label for="accountType">Seleccione el tipo de cuenta:</label>
+                    <select id="accountType" name="accountType" th:field="*{accountType}" required>
+                        <option value="" disabled selected>-- Seleccione una opción --</option>
+                        <option value="SAVING">Cuenta de Ahorros (Savings)</option>
+                        <option value="CHECKING">Cuenta Corriente (Checkings)</option>
+                    </select>
+                    <div class="account-info">
+                        <p class="account-desc savings-desc">🏦 Cuenta de Ahorros: Ideal para ahorrar dinero con intereses. Depósito mínimo: $50</p>
+                        <p class="account-desc checking-desc">💳 Cuenta Corriente: Perfecta para transacciones diarias y cheques. Depósito mínimo: $100</p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Detalles de la Cuenta -->
+            <fieldset>
+                <legend>Detalles de la Cuenta</legend>
+
+                <div class="form-group">
+                    <label for="initialDeposit">Depósito Inicial ($):</label>
+                    <input type="number" id="initialDeposit" name="initialDeposit" th:field="*{initialDeposit}" step="0.01" min="0" required>
+                    <small id="depositHint">Monto mínimo: $50 para cuenta de ahorros, $100 para cuenta corriente</small>
+                </div>
+
+            </fieldset>
+
+            <!-- Términos y Condiciones -->
+            <div class="terms">
+                <label class="checkbox-label terms-label">
+                    <input type="checkbox" name="termsAccepted" th:field="*{termsAccepted}" required>
+                    <span class="checkmark"></span>
+                    Acepto los <a href="#" target="_blank">  términos y condiciones  </a> de BankApp Móvil
+                </label>
+            </div>
+
+            <!-- Botones -->
+            <!-- Antes (MAL) -->
+            <div class="form-actions">
+                <form th:action="@{/create-account}">
+                    <button type="submit" class="btn-submit">Abrir Cuenta</button>
+                </form>
+                <button type="reset" class="btn-reset">Limpiar Formulario</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    // JavaScript para actualizar el mensaje de depósito mínimo según el tipo de cuenta seleccionado
+    document.addEventListener('DOMContentLoaded', function() {
+        const accountTypeSelect = document.getElementById('accountType');
+        const depositInput = document.getElementById('initialDeposit');
+        const depositHint = document.getElementById('depositHint');
+        const savingsDesc = document.querySelector('.savings-desc');
+        const checkingDesc = document.querySelector('.checking-desc');
+
+        function updateAccountInfo() {
+            const selectedValue = accountTypeSelect.value;
+
+            // Ocultar ambas descripciones
+            if (savingsDesc) savingsDesc.style.display = 'none';
+            if (checkingDesc) checkingDesc.style.display = 'none';
+
+            if (selectedValue === 'SAVING') {
+                if (savingsDesc) savingsDesc.style.display = 'block';
+                depositHint.innerHTML = '💰 Monto mínimo: $50 para cuenta de ahorros';
+                depositInput.min = 50;
+                if (depositInput.value && depositInput.value < 50) {
+                    depositInput.value = 50;
+                }
+            } else if (selectedValue === 'CHECKING') {
+                if (checkingDesc) checkingDesc.style.display = 'block';
+                depositHint.innerHTML = '💵 Monto mínimo: $100 para cuenta corriente';
+                depositInput.min = 100;
+                if (depositInput.value && depositInput.value < 100) {
+                    depositInput.value = 100;
+                }
+            } else {
+                depositHint.innerHTML = 'Seleccione un tipo de cuenta primero';
+                depositInput.min = 0;
+            }
+        }
+
+        if (accountTypeSelect) {
+            accountTypeSelect.addEventListener('change', updateAccountInfo);
+            // Inicializar
+            updateAccountInfo();
+        }
+
+        // Validación adicional al enviar el formulario
+        const form = document.querySelector('.bank-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const selectedType = accountTypeSelect.value;
+                const deposit = parseFloat(depositInput.value);
+
+                if (!selectedType) {
+                    e.preventDefault();
+                    alert('Por favor, seleccione un tipo de cuenta');
+                    return false;
+                }
+
+                if (selectedType === 'SAVING' && deposit < 50) {
+                    e.preventDefault();
+                    alert('El depósito mínimo para una cuenta de ahorros es de $50');
+                    return false;
+                }
+
+                if (selectedType === 'CHECKING' && deposit < 100) {
+                    e.preventDefault();
+                    alert('El depósito mínimo para una cuenta corriente es de $100');
+                    return false;
+                }
+
+                return true;
+            });
+        }
+    });
+</script>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title}"></title>
+  <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<!-- Navbar con usuario logueado -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <i class="fas fa-bank"></i>
+    <span th:text="${title}"></span>
+  </div>
+  <div class="nav-user">
+    <div class="user-info">
+      <span class="user-name" th:text="${user.username}"></span>
+      <span class="user-role" th:text="${user.role}"></span>
+    </div>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Cerrar sesión</span>
+      </button>
+    </form>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- Acciones globales -->
+  <div class="global-actions">
+    <form th:action="@{/form-account}" method="get">
+      <button type="submit" class="btn-logout">
+        <i class="fas fa-plus-circle"></i>
+        <span>Abrir nueva cuenta</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="global-actions">
+    <form th:action="@{/transfer-form}" method="get">
+      <button type="submit" class="btn-logout">
+        <i class="fas fa-plus-circle"></i>
+        <span>Abrir nueva cuenta</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Lista de cuentas -->
+  <div class="accounts-table-container">
+    <table class="accounts-table">
+      <thead>
+      <tr>
+        <th>Número de cuenta</th>
+        <th>Tipo de cuenta</th>
+        <th>Saldo de la cuenta</th>
+        <th>Estatus de la cuenta</th>
+        <th>Abierta en</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="account : ${accounts}" th:data-account-id="${account.id}">
+        <td th:text="${account.accountNumber}"></td>
+        <td>
+                        <span class="account-type-badge"
+                              th:classappend="${account.accountType == 'CHECKING' ? 'checking' : 'savings'}"
+                              th:text="${account.accountType}"></span>
+        </td>
+        <td th:text="${#numbers.formatDecimal(account.balance, 1, 'COMMA', 2, 'POINT')}"
+            th:style="${account.balance > 0 ? 'color: var(--success-color); font-weight: bold;' :
+                                 (account.balance == 0 ? 'color: var(--warning-color);' : '')}">
+        </td>
+        <td>
+                        <span class="status-badge"
+                              th:classappend="${account.status == 'ACTIVE' ? 'active' : 'inactive'}"
+                              th:text="${account.status}"></span>
+        </td>
+        <td th:text="${#temporals.format(account.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(accounts)}">
+        <td colspan="5" class="empty-table-message">
+          <i class="fas fa-info-circle"></i>
+          No tienes cuentas registradas.
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

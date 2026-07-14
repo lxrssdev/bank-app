@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">BankApp | Nueva Transferencia</title>
+    <link rel="stylesheet" th:href="@{/css/styleTransfer.css}">
+</head>
+<body>
+<div class="container">
+    <div class="form-wrapper">
+        <div class="header">
+            <h1 th:text="${title}">Realizar Transferencia</h1>
+            <p class="subtitle">Transfiera dinero de forma segura y rápida</p>
+        </div>
+
+        <form th:action="@{/process-transfer}" th:object="${transferForm}" method="post" class="transfer-form">
+
+            <!-- Cuenta de Origen -->
+            <fieldset>
+                <legend>📤 Cuenta de Origen</legend>
+
+                <div class="form-group">
+                    <label for="originAccountNumber">
+                        Número de Cuenta de Origen:
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-icon">
+                        <span class="icon">🏦</span>
+                        <input type="text"
+                               id="originAccountNumber"
+                               name="originAccountNumber"
+                               th:field="*{originAccountNumber}"
+                               placeholder="Ej: ES91 2100 0418 4502 0005 1332"
+                               required
+                               pattern="[A-Za-z0-9\s]{10,34}"
+                               title="Ingrese un número de cuenta válido (10-34 caracteres)">
+                    </div>
+                    <small>Ingrese el número de cuenta de origen (cuenta de la cual se debitará el dinero)</small>
+                    <span class="error-message" th:if="${#fields.hasErrors('originAccountNumber')}" th:errors="*{originAccountNumber}"></span>
+                </div>
+            </fieldset>
+
+            <!-- Cuenta de Destino -->
+            <fieldset>
+                <legend>📥 Cuenta de Destino</legend>
+
+                <div class="form-group">
+                    <label for="destinationAccountNumber">
+                        Número de Cuenta de Destino:
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-icon">
+                        <span class="icon">🎯</span>
+                        <input type="text"
+                               id="destinationAccountNumber"
+                               name="destinationAccountNumber"
+                               th:field="*{destinationAccountNumber}"
+                               placeholder="Ej: ES91 2100 0418 4502 0005 1332"
+                               required
+                               pattern="[A-Za-z0-9\s]{10,34}"
+                               title="Ingrese un número de cuenta válido (10-34 caracteres)">
+                    </div>
+                    <small>Ingrese el número de cuenta de destino (cuenta que recibirá el dinero)</small>
+                    <span class="error-message" th:if="${#fields.hasErrors('destinationAccountNumber')}" th:errors="*{destinationAccountNumber}"></span>
+                </div>
+            </fieldset>
+
+            <!-- Monto a Transferir -->
+            <fieldset>
+                <legend>💰 Detalles de la Transferencia</legend>
+
+                <div class="form-group">
+                    <label for="amount">
+                        Monto a Transferir:
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-icon">
+                        <span class="icon">💵</span>
+                        <input type="number"
+                               id="amount"
+                               name="amount"
+                               th:field="*{amount}"
+                               step="0.01"
+                               min="0.01"
+                               max="9999999.99"
+                               placeholder="0.00"
+                               required>
+                    </div>
+                    <small>Monto mínimo: $1.00 | Máximo: $9,999,999.99</small>
+                    <span class="error-message" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        Descripción / Concepto:
+                        <span class="optional">(Opcional)</span>
+                    </label>
+                    <div class="input-icon">
+                        <span class="icon">📝</span>
+                        <textarea id="description"
+                                  name="description"
+                                  th:field="*{description}"
+                                  rows="3"
+                                  placeholder="Ej: Pago de servicios, transferencia personal, compra, etc."
+                                  maxlength="200"></textarea>
+                    </div>
+                    <small>Máximo 200 caracteres</small>
+                    <div class="char-counter">
+                        <span id="charCount">0</span>/200 caracteres
+                    </div>
+                    <span class="error-message" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                </div>
+            </fieldset>
+
+            <!-- Resumen de la Transferencia -->
+            <div class="transfer-summary" id="transferSummary" style="display: none;">
+                <h3>Resumen de Transferencia</h3>
+                <div class="summary-content">
+                    <div class="summary-row">
+                        <span class="summary-label">Cuenta Origen:</span>
+                        <span class="summary-value" id="summaryOrigin"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Cuenta Destino:</span>
+                        <span class="summary-value" id="summaryDestination"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Monto:</span>
+                        <span class="summary-value amount" id="summaryAmount"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Concepto:</span>
+                        <span class="summary-value" id="summaryDescription"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="form-actions">
+                <form th:action="@{process-transfer}">
+                    <button type="submit" class="btn-submit">
+                        <span class="btn-icon">↗️</span>
+                        Realizar Transferencia
+                    </button>
+                </form>
+                <button type="reset" class="btn-reset">
+                    <span class="btn-icon">🗑️</span>
+                    Limpiar Formulario
+                </button>
+                <button type="button" class="btn-preview" id="previewBtn">
+                    <span class="btn-icon">👁️</span>
+                    Vista Previa
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Contador de caracteres para la descripción
+    const descriptionTextarea = document.getElementById('description');
+    const charCountSpan = document.getElementById('charCount');
+
+    if (descriptionTextarea && charCountSpan) {
+        descriptionTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            charCountSpan.textContent = length;
+
+            if (length > 180) {
+                charCountSpan.style.color = '#ff9800';
+            } else if (length > 190) {
+                charCountSpan.style.color = '#f44336';
+            } else {
+                charCountSpan.style.color = '#666';
+            }
+        });
+    }
+
+    // Vista previa de la transferencia
+    const previewBtn = document.getElementById('previewBtn');
+    const transferSummary = document.getElementById('transferSummary');
+    const originInput = document.getElementById('originAccountNumber');
+    const destinationInput = document.getElementById('destinationAccountNumber');
+    const amountInput = document.getElementById('amount');
+    const descriptionText = document.getElementById('description');
+
+    if (previewBtn) {
+        previewBtn.addEventListener('click', function() {
+            const origin = originInput ? originInput.value : '';
+            const destination = destinationInput ? destinationInput.value : '';
+            const amount = amountInput ? amountInput.value : '';
+            const description = descriptionText ? descriptionText.value : '';
+
+            if (!origin && !destination && !amount) {
+                alert('Por favor, complete al menos los campos de cuentas y monto para ver la vista previa');
+                return;
+            }
+
+            document.getElementById('summaryOrigin').textContent = origin || 'No especificado';
+            document.getElementById('summaryDestination').textContent = destination || 'No especificado';
+
+            if (amount && amount > 0) {
+                document.getElementById('summaryAmount').textContent = '$' + parseFloat(amount).toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            } else {
+                document.getElementById('summaryAmount').textContent = '$0.00';
+            }
+
+            document.getElementById('summaryDescription').textContent = description || 'Sin descripción';
+
+            transferSummary.style.display = 'block';
+            transferSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    }
+
+    // Validación de que las cuentas no sean iguales
+    const form = document.querySelector('.transfer-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const origin = originInput ? originInput.value.trim() : '';
+            const destination = destinationInput ? destinationInput.value.trim() : '';
+            const amount = amountInput ? parseFloat(amountInput.value) : 0;
+
+            if (origin && destination && origin === destination) {
+                e.preventDefault();
+                alert('Error: La cuenta de origen y destino no pueden ser la misma');
+                return false;
+            }
+
+            if (amount <= 0) {
+                e.preventDefault();
+                alert('Error: El monto debe ser mayor a 0');
+                return false;
+            }
+
+            if (amount > 9999999.99) {
+                e.preventDefault();
+                alert('Error: El monto excede el límite máximo permitido');
+                return false;
+            }
+
+            return true;
+        });
+    }
+
+    // Formatear números de cuenta mientras se escriben (opcional)
+    function formatAccountNumber(input) {
+        let value = input.value.replace(/\s/g, '').toUpperCase();
+        let formatted = '';
+        for (let i = 0; i < value.length; i += 4) {
+            formatted += value.substr(i, 4) + ' ';
+        }
+        input.value = formatted.trim();
+    }
+
+    if (originInput) {
+        originInput.addEventListener('input', function() {
+            formatAccountNumber(this);
+        });
+    }
+
+    if (destinationInput) {
+        destinationInput.addEventListener('input', function() {
+            formatAccountNumber(this);
+        });
+    }
+</script>
+</body>
+</html>
